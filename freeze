@@ -1,0 +1,96 @@
+local CorrectKey = "BYPASSER2026"
+
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui")
+gui.Parent = player:WaitForChild("PlayerGui")
+
+-- Frame
+local frame = Instance.new("Frame",gui)
+frame.Size = UDim2.new(0,300,0,180)
+frame.Position = UDim2.new(0.5,-150,0.5,-90)
+frame.BackgroundColor3 = Color3.fromRGB(30,30,30)
+frame.Active = true
+frame.Draggable = true
+Instance.new("UICorner",frame)
+
+-- Title
+local title = Instance.new("TextLabel",frame)
+title.Size = UDim2.new(1,0,0,40)
+title.BackgroundTransparency = 1
+title.Text = "Bypasser Guy Key System"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 20
+title.TextColor3 = Color3.new(1,1,1)
+
+-- TextBox
+local box = Instance.new("TextBox",frame)
+box.PlaceholderText = "Enter Key Here..."
+box.Size = UDim2.new(0.8,0,0,35)
+box.Position = UDim2.new(0.1,0,0.35,0)
+box.BackgroundColor3 = Color3.fromRGB(45,45,45)
+box.TextColor3 = Color3.new(1,1,1)
+box.Font = Enum.Font.Gotham
+box.TextSize = 14
+Instance.new("UICorner",box)
+
+-- Get Key Button
+local getKey = Instance.new("TextButton",frame)
+getKey.Size = UDim2.new(0.35,0,0,30)
+getKey.Position = UDim2.new(0.1,0,0.7,0)
+getKey.Text = "Get Key"
+getKey.BackgroundColor3 = Color3.fromRGB(60,60,60)
+getKey.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner",getKey)
+
+-- Verify Button
+local verify = Instance.new("TextButton",frame)
+verify.Size = UDim2.new(0.35,0,0,30)
+verify.Position = UDim2.new(0.55,0,0.7,0)
+verify.Text = "Verify"
+verify.BackgroundColor3 = Color3.fromRGB(0,170,120)
+verify.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner",verify)
+
+-- Notification Label
+local notify = Instance.new("TextLabel",frame)
+notify.Size = UDim2.new(1,0,0,20)
+notify.Position = UDim2.new(0,0,1,-20)
+notify.BackgroundTransparency = 1
+notify.Text = ""
+notify.Font = Enum.Font.Gotham
+notify.TextSize = 14
+notify.TextColor3 = Color3.fromRGB(0,255,150)
+
+-- Get Key Action
+getKey.MouseButton1Click:Connect(function()
+
+    setclipboard("https://loot-link.com/s?LXCufdIf")
+
+    notify.Text = "Link Copied!"
+    
+    task.wait(2)
+    
+    notify.Text = ""
+
+end)
+
+-- Verify
+verify.MouseButton1Click:Connect(function()
+
+    if box.Text == CorrectKey then
+
+        frame:Destroy()
+
+        loadstring(game:HttpGet("https://pastefy.app/oyotn4zN/raw", true))()
+
+    else
+
+        notify.Text = "Invalid Key!"
+        
+        task.wait(2)
+        
+        notify.Text = ""
+
+    end
+
+end)
